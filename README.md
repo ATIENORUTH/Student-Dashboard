@@ -1,34 +1,34 @@
 # Aether // Futuristic Student Dashboard
 
-A state-of-the-art, high-fidelity responsive Student Dashboard prototype constructed using **Next.js 16 (App Router)**, **Supabase SSR**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide React**.
-
-## 🚀 Key Features
-
-1. **Futuristic Bento Grid Layout**: A dark obsidian grid utilizing responsive layout rules.
-   - *Desktop*: 3-column dense dashboard grid with a persistent collapsible sidebar.
-   - *Tablet*: 2-column layout with auto-collapsing sidebar to maximize space.
-   - *Mobile*: Single-column scrollable feed with a floating glassmorphic bottom navigation.
-2. **Supabase SSR Sync**: Utilizes Next.js Server Components with `@supabase/ssr` to fetch course module information directly from a Supabase database.
-3. **Pulsing Skeleton States**: Interactive loaders show custom skeleton states while asynchronous server actions are executing.
-4. **Interactive Component Boundaries**: Employs React 19 / Next.js 16's `unstable_catchError` from `next/error` to implement localized component-level error boundaries, allowing users to retry data sync without crashing the page.
-5. **Dynamic Physics Animations**: Powered by `framer-motion` for spring physics page-load staggers, glowing hover scales, and sidebar transition micro-interactions using shared `layoutId`.
+A high-fidelity, responsive Student Dashboard prototype constructed using **Next.js 16 (App Router)**, **Supabase SSR**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide React**. Optimized with an organic cybernetic **Forest Green, Sage, Lime, and Amber** theme.
 
 ---
 
-## 🛠️ Tech Stack & Conventions
+## 🔗 Live Telemetry Links
 
-- **Framework**: Next.js 16.2.7 (App Router with canary React 19 capabilities)
-- **Database**: Supabase + PostgreSQL
-- **Styles**: Tailwind CSS v4 (CSS-only directive config inside `app/globals.css`)
-- **Animations**: Framer Motion 12.4.0
-- **Icons**: Lucide React 1.17.0
+* **Live Demo**: [student-dashboard-beryl-gamma.vercel.app](https://student-dashboard-beryl-gamma.vercel.app/)
+* **Source Code Repository**: [github.com/ATIENORUTH/Student-Dashboard.git](https://github.com/ATIENORUTH/Student-Dashboard.git)
 
 ---
 
-## 📦 Database Seeding
+## 🚀 Getting Started
 
+Follow these instructions to clone the repository, set up your local environment, and run the development server.
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/ATIENORUTH/Student-Dashboard.git
+cd Student-Dashboard
+```
+
+### 2. Install Dependencies
+Ensure you have Node.js installed (v18.x or later is recommended). Run:
+```bash
+npm install
+```
+
+### 3. Database Seeding
 To seed your Supabase database with student courses, execute the following SQL statement in your Supabase SQL Editor:
-
 ```sql
 -- Create courses table
 CREATE TABLE IF NOT EXISTS courses (
@@ -42,32 +42,56 @@ CREATE TABLE IF NOT EXISTS courses (
 -- Seed with initial data
 INSERT INTO courses (title, progress, icon_name)
 VALUES 
-  ('Advanced Quantum Mechanics', 65, 'Zap'),
-  ('Neural Network Architectures', 42, 'Cpu'),
-  ('Spatio-Temporal Logic', 88, 'Blocks'),
-  ('Bio-Mimetic Engineering', 12, 'Dna');
+  ('Web Development', 80, 'Code2'),
+  ('UI Design', 65, 'Palette'),
+  ('Database Systems', 92, 'Database'),
+  ('Machine Learning', 45, 'Brain');
+```
+
+### 4. Environment Configuration
+Create a `.env.local` file in the root of the project:
+```bash
+cp .env.example .env.local
+```
+Add your Supabase endpoint and public key parameters inside `.env.local` (see the [Environment Variables](#%EF%B8%8F-environment-variables) section below).
+
+### 5. Run the Local Server
+Start the development server:
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the active telemetry dashboard.
+
+---
+
+## ⚙️ Environment Variables
+
+The project requires the following environment variables. Set them up in a `.env.local` file for local development:
+
+```env
+# The direct URL of your Supabase Project (HTTP protocol is required)
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+
+# Your public API service role key for authentication
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
 ---
 
-## ⚙️ Environment Configuration
+## 🛠️ Tech Stack & Conventions
 
-1. Copy the environment template:
-   ```bash
-   cp .env.example .env.local
-   ```
-2. Fill in your project credentials:
-   ```env
-   NEXT_PUBLIC_SUPABASE_URL=your-project-ref.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-   ```
+* **Framework**: Next.js 16.2.7 (App Router with canary React 19 capabilities)
+* **Database Client**: `@supabase/ssr` (Server-side rendering auth state manager)
+* **Styling**: Tailwind CSS v4 (inline theme variable overrides in `app/globals.css`)
+* **Animations**: Framer Motion 12.4.0 (for physics-based transitions)
+* **Iconography**: Lucide React 1.17.0
 
 ---
 
 ## 💡 Architecture & Next.js 16 Challenges
 
-### 1. Next.js 16 Async Headers & Cookies
-In Next.js 16, accessing cookies inside Server Components is fully asynchronous. The `cookies()` utility returns a promise that must be awaited. The Supabase Server Client is adjusted accordingly:
+### 1. Asynchronous headers and cookies
+In Next.js 16, accessing cookies inside Server Components is fully asynchronous. The `cookies()` utility returns a promise that must be awaited before requesting headers. The server client is adjusted accordingly:
 ```typescript
 const cookieStore = await cookies();
 const client = createServerClient(..., {
@@ -78,8 +102,8 @@ const client = createServerClient(..., {
 });
 ```
 
-### 2. Micro-interactions with Framer Motion `layoutId`
-The sidebar selection indicator utilizes shared `layoutId` layout animations. When switching active tabs, the selection background border and gradient glow slide smoothly with spring physics, giving a premium software feel.
+### 2. Staggered Framer Motion Physics
+The course modules load asynchronously and fade/translate in sequence using variants. Hovering over cards scales them by 2% and casts an organic colored drop-shadow corresponding to the card type (Lime, Emerald, Amber, or Forest Green).
 
-### 3. Graceful Recovery using `unstable_catchError`
-If a network error or missing tables crash the data fetch, the dashboard intercepts this error via `unstable_catchError` boundary, displaying a customized recovery panel with a `Re-Initialize Core` button that invokes `unstable_retry()` under a React transition context to re-trigger server component queries.
+### 3. Unstable Error Recovery Boundaries
+If a network error or missing tables crash the data query, the dashboard intercepts the failure via `unstable_catchError` boundary, displaying a customized recovery panel with a `Re-Initialize Core` button that invokes `unstable_retry()` under a React transition context to re-trigger server component queries.
